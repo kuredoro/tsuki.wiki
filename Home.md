@@ -112,7 +112,7 @@ C->F:
 }
 
 F->C:
-file data\n
+<file data>
 ```
 
 #### Upload
@@ -162,6 +162,6 @@ C->F:
 
 F->C:
 {
-    "status": 2000,
+    "status": 200,
 }
 ```
