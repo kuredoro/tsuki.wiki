@@ -1,4 +1,8 @@
-Welcome to the tsuki wiki!
+## Architecture
+
+**Expect action** defines a kind of request that the token is authorized to perform on chunks. Expect actions are defined on sets of chunks. Expectations are fulfilled when the action was performed on all of them. 
+
+An expect action can be **cancelled**. Depending on the type of the expected action, a clean up routine may be performed. For WRITE action, if any of the chunks from the set were already written, then canceling this action would remove these chunks from the database.
 
 ## Client
 
