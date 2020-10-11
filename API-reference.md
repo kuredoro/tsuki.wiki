@@ -67,6 +67,13 @@ POST /purge
 
 *Effects:* The specified chunks are marked as obsolete and are not deleted immediately. Only when all expect actions associated with the chunks complete, the chunks are removed. The chunks are removed asynchronously, instead of one-shot.
 
+#### Probe
+```
+GET /probe
+```
+
+*Effects:* The address of the first caller is registered as the address of NS. On the first request to this address, the server will send back information about its hardware characteristics. Any consequent requests from the same address will exhibit the exact same behavior. The requests from other IPs, however, are ignored and StatusForbidden is returned. The information about NS' address is stored on a permanent storage and is loaded back on FS startup. This way, FS stays connected to the pool even after crashes.
+
 ## Name Server
 
 ### Client side
