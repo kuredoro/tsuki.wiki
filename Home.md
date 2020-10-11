@@ -4,6 +4,8 @@
 
 An expect action can be **cancelled**. Depending on the type of the expected action, a clean up routine may be performed. For WRITE action, if any of the chunks from the set were already written, then canceling this action would remove these chunks from the database.
 
+Expect actions are also **immutable**. Once NS send an expect action request to FS, consequent requests to the same token will be ignored and an error status returned. Idea is that for each expectation, there should be a unique token.
+
 ## Client
 
 Syncing data
