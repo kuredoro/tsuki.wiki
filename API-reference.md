@@ -57,7 +57,7 @@ POST /cancelToken
 
 *Query parameters:* `token`
 
-*Effects:* All expected actions associated are removed. For WRITE expectations, if some chunks were completed, they will be removed from DB.
+*Effects:* All expected actions associated with the token are removed. For WRITE expectations, if some chunks were completed, they will be removed from DB.
 
 #### Purge chunks
 ```
@@ -65,7 +65,7 @@ POST /purge
 ```
 *Required:* body should contain a JSON array of strings -- chunks to purge.
 
-*Effects:* The specified chunks are marked as obsolete and is not deleted immediately. Only when all expect actions associated with the chunks complete, the chunks are removed. The chunks are removed asynchronously, not in one-shot.
+*Effects:* The specified chunks are marked as obsolete and are not deleted immediately. Only when all expect actions associated with the chunks complete, the chunks are removed. The chunks are removed asynchronously, instead of one-shot.
 
 ## Name Server
 
