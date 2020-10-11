@@ -30,15 +30,25 @@ POST /chunks/<chunkID>
 
 #### Expect action
 ```
-POST /expect/write
-POST /expect/read
+POST /expect/<token>
 ```
 
-*Query parameters:* `token`
+*Query parameters:* `action` (`=read` or `=write`)
 
 *Required:* Request body should contain a plain JSON array of strings -- chunkIDs for which to expect action.
 
-*Effects:* FS starts to expect specified action for token and the listed chunks. If for some chunks an action was already expected, it is replaced.
+*Effects:* FS starts to expect specified action for token and the listed chunks. If the token is already associated with an expect action, the request is ignored and StatusForbidden is returned.
+
+#### Replicate chunk
+```
+POST /replicate
+```
+
+*Query parameters:* `token` and `ip`
+
+*Required:* Body should contain a JSON array of strings (chunk ids). The provided IP should correspond to an FS. This server should also expect a WRITE action for the provided token and chunks.
+
+*Effects:* The chunks are sent to the peer FS on the client port. From its point of view, there is no difference in behavior between client and FS sending chunks scenarios.
 
 #### Cancel token
 ```
@@ -48,6 +58,14 @@ POST /cancelToken
 *Query parameters:* `token`
 
 *Effects:* All expected actions associated are removed. For WRITE expectations, if some chunks were completed, they will be removed from DB.
+
+#### Purge chunks
+```
+POST /purge
+```
+*Required:* body should contain a JSON array of strings -- chunks to purge.
+
+*Effects:* The specified chunks are marked as obsolete and is not deleted immediately. Only when all expect actions associated with the chunks complete, the chunks are removed. The chunks are removed asynchronously, not in one-shot.
 
 ## Name Server
 
